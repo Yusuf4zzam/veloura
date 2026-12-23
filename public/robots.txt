@@ -1,0 +1,7 @@
+# Veloura is a portfolio demo storefront. Public pages may be indexed;
+# account, checkout and order pages are session-specific and excluded.
+User-agent: *
+Allow: /
+Disallow: /account
+Disallow: /checkout
+Disallow: /cart

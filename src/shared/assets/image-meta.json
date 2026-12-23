@@ -1,0 +1,391 @@
+{
+  "widths": [
+    480,
+    800,
+    1200
+  ],
+  "ratio": 1.25,
+  "images": {
+    "products/cloud-rib-jumper-1": {
+      "tone": "#d8d8d8"
+    },
+    "products/cloud-rib-jumper-2": {
+      "tone": "#d8d8d8"
+    },
+    "products/cloud-rib-jumper-3": {
+      "tone": "#d8d8d8"
+    },
+    "products/cocoa-merino-crewneck-1": {
+      "tone": "#b8a898"
+    },
+    "products/cocoa-merino-crewneck-2": {
+      "tone": "#b8a898"
+    },
+    "products/cocoa-merino-crewneck-3": {
+      "tone": "#180808"
+    },
+    "products/terracotta-raglan-knit-1": {
+      "tone": "#583828"
+    },
+    "products/terracotta-raglan-knit-2": {
+      "tone": "#683838"
+    },
+    "products/terracotta-raglan-knit-3": {
+      "tone": "#583828"
+    },
+    "products/halo-mohair-sweater-1": {
+      "tone": "#988878"
+    },
+    "products/halo-mohair-sweater-2": {
+      "tone": "#988878"
+    },
+    "products/halo-mohair-sweater-3": {
+      "tone": "#b89878"
+    },
+    "products/fair-isle-yoke-cardigan-1": {
+      "tone": "#483838"
+    },
+    "products/fair-isle-yoke-cardigan-2": {
+      "tone": "#483838"
+    },
+    "products/fair-isle-yoke-cardigan-3": {
+      "tone": "#483838"
+    },
+    "products/ribbed-crop-cardigan-1": {
+      "tone": "#98b8d8"
+    },
+    "products/ribbed-crop-cardigan-2": {
+      "tone": "#98b8d8"
+    },
+    "products/ribbed-crop-cardigan-3": {
+      "tone": "#b8c8d8"
+    },
+    "products/classic-belted-trench-1": {
+      "tone": "#c8b8a8"
+    },
+    "products/classic-belted-trench-2": {
+      "tone": "#c8b8a8"
+    },
+    "products/classic-belted-trench-3": {
+      "tone": "#c8b8a8"
+    },
+    "products/camel-overcoat-1": {
+      "tone": "#d8c8c8"
+    },
+    "products/camel-overcoat-2": {
+      "tone": "#987868"
+    },
+    "products/camel-overcoat-3": {
+      "tone": "#987868"
+    },
+    "products/tan-wrap-coat-1": {
+      "tone": "#d8e8e8"
+    },
+    "products/tan-wrap-coat-2": {
+      "tone": "#d8e8e8"
+    },
+    "products/tan-wrap-coat-3": {
+      "tone": "#d8e8e8"
+    },
+    "products/raw-denim-trucker-1": {
+      "tone": "#080808"
+    },
+    "products/raw-denim-trucker-2": {
+      "tone": "#080808"
+    },
+    "products/raw-denim-trucker-3": {
+      "tone": "#080808"
+    },
+    "products/indigo-denim-overshirt-1": {
+      "tone": "#c8c8c8"
+    },
+    "products/indigo-denim-overshirt-2": {
+      "tone": "#98b8b8"
+    },
+    "products/indigo-denim-overshirt-3": {
+      "tone": "#c8c8c8"
+    },
+    "products/houndstooth-blazer-1": {
+      "tone": "#d8d8d8"
+    },
+    "products/houndstooth-blazer-2": {
+      "tone": "#d8d8d8"
+    },
+    "products/houndstooth-blazer-3": {
+      "tone": "#080808"
+    },
+    "products/sand-oversized-blazer-1": {
+      "tone": "#b8a898"
+    },
+    "products/sand-oversized-blazer-2": {
+      "tone": "#b8a898"
+    },
+    "products/sand-oversized-blazer-3": {
+      "tone": "#b8a898"
+    },
+    "products/poplin-pocket-shirt-1": {
+      "tone": "#181818"
+    },
+    "products/poplin-pocket-shirt-2": {
+      "tone": "#d8c8c8"
+    },
+    "products/poplin-pocket-shirt-3": {
+      "tone": "#181818"
+    },
+    "products/oversized-poplin-shirt-1": {
+      "tone": "#181818"
+    },
+    "products/oversized-poplin-shirt-2": {
+      "tone": "#181818"
+    },
+    "products/oversized-poplin-shirt-3": {
+      "tone": "#c8c8c8"
+    },
+    "products/fine-rib-mock-neck-1": {
+      "tone": "#282828"
+    },
+    "products/fine-rib-mock-neck-2": {
+      "tone": "#282828"
+    },
+    "products/fine-rib-mock-neck-3": {
+      "tone": "#282828"
+    },
+    "products/ivory-turtleneck-1": {
+      "tone": "#e8e8e8"
+    },
+    "products/ivory-turtleneck-2": {
+      "tone": "#e8e8e8"
+    },
+    "products/ivory-turtleneck-3": {
+      "tone": "#e8e8e8"
+    },
+    "products/ochre-linen-trouser-1": {
+      "tone": "#f8f8f8"
+    },
+    "products/ochre-linen-trouser-2": {
+      "tone": "#f8f8f8"
+    },
+    "products/ochre-linen-trouser-3": {
+      "tone": "#f8f8f8"
+    },
+    "products/sand-wide-leg-trouser-1": {
+      "tone": "#f8f8f8"
+    },
+    "products/sand-wide-leg-trouser-2": {
+      "tone": "#f8f8f8"
+    },
+    "products/sand-wide-leg-trouser-3": {
+      "tone": "#f8f8f8"
+    },
+    "products/sage-cropped-trouser-1": {
+      "tone": "#f8f8f8"
+    },
+    "products/sage-cropped-trouser-2": {
+      "tone": "#f8f8f8"
+    },
+    "products/sage-cropped-trouser-3": {
+      "tone": "#f8f8f8"
+    },
+    "products/mauve-cropped-trouser-1": {
+      "tone": "#f8f8f8"
+    },
+    "products/mauve-cropped-trouser-2": {
+      "tone": "#f8f8f8"
+    },
+    "products/mauve-cropped-trouser-3": {
+      "tone": "#f8f8f8"
+    },
+    "products/tobacco-linen-trouser-1": {
+      "tone": "#f8f8f8"
+    },
+    "products/tobacco-linen-trouser-2": {
+      "tone": "#f8f8f8"
+    },
+    "products/tobacco-linen-trouser-3": {
+      "tone": "#f8f8f8"
+    },
+    "products/ochre-linen-dress-1": {
+      "tone": "#c8c8b8"
+    },
+    "products/ochre-linen-dress-2": {
+      "tone": "#c8c8b8"
+    },
+    "products/ochre-linen-dress-3": {
+      "tone": "#b88838"
+    },
+    "products/champagne-lace-slip-1": {
+      "tone": "#f8f8f8"
+    },
+    "products/champagne-lace-slip-2": {
+      "tone": "#f8f8f8"
+    },
+    "products/champagne-lace-slip-3": {
+      "tone": "#f8f8f8"
+    },
+    "products/white-broderie-mini-1": {
+      "tone": "#081818"
+    },
+    "products/white-broderie-mini-2": {
+      "tone": "#e8e8e8"
+    },
+    "products/white-broderie-mini-3": {
+      "tone": "#d8d8d8"
+    },
+    "products/saffron-chiffon-maxi-1": {
+      "tone": "#e8e8e8"
+    },
+    "products/saffron-chiffon-maxi-2": {
+      "tone": "#e8e8e8"
+    },
+    "products/saffron-chiffon-maxi-3": {
+      "tone": "#e8e8e8"
+    },
+    "products/orchid-print-maxi-1": {
+      "tone": "#f8f8f8"
+    },
+    "products/orchid-print-maxi-2": {
+      "tone": "#f8f8f8"
+    },
+    "products/orchid-print-maxi-3": {
+      "tone": "#f8f8f8"
+    },
+    "products/dove-mini-satchel-1": {
+      "tone": "#d8c8d8"
+    },
+    "products/dove-mini-satchel-2": {
+      "tone": "#d8c8d8"
+    },
+    "products/dove-mini-satchel-3": {
+      "tone": "#685858"
+    },
+    "products/teal-top-handle-bag-1": {
+      "tone": "#f8f8f8"
+    },
+    "products/teal-top-handle-bag-2": {
+      "tone": "#f8f8f8"
+    },
+    "products/teal-top-handle-bag-3": {
+      "tone": "#181818"
+    },
+    "products/tan-leather-tote-1": {
+      "tone": "#e8d8d8"
+    },
+    "products/tan-leather-tote-2": {
+      "tone": "#e8d8d8"
+    },
+    "products/tan-leather-tote-3": {
+      "tone": "#783818"
+    },
+    "products/cognac-boston-bag-1": {
+      "tone": "#f8f8f8"
+    },
+    "products/cognac-boston-bag-2": {
+      "tone": "#f8f8f8"
+    },
+    "products/cognac-boston-bag-3": {
+      "tone": "#f8f8f8"
+    },
+    "products/espresso-satchel-1": {
+      "tone": "#e8e8e8"
+    },
+    "products/espresso-satchel-2": {
+      "tone": "#e8e8e8"
+    },
+    "products/espresso-satchel-3": {
+      "tone": "#e8e8e8"
+    },
+    "products/crystal-acetate-sunglasses-1": {
+      "tone": "#e8e8e8"
+    },
+    "products/crystal-acetate-sunglasses-2": {
+      "tone": "#a8a8a8"
+    },
+    "products/crystal-acetate-sunglasses-3": {
+      "tone": "#d8b8a8"
+    },
+    "products/noir-square-sunglasses-1": {
+      "tone": "#f8b898"
+    },
+    "products/noir-square-sunglasses-2": {
+      "tone": "#080808"
+    },
+    "products/noir-square-sunglasses-3": {
+      "tone": "#080808"
+    },
+    "products/tortoise-cat-eye-1": {
+      "tone": "#f8d858"
+    },
+    "products/tortoise-cat-eye-2": {
+      "tone": "#f8c838"
+    },
+    "products/tortoise-cat-eye-3": {
+      "tone": "#f8e858"
+    },
+    "products/gold-aviator-1": {
+      "tone": "#d8d888"
+    },
+    "products/gold-aviator-2": {
+      "tone": "#d8d888"
+    },
+    "products/gold-aviator-3": {
+      "tone": "#e8e8a8"
+    },
+    "products/suede-ankle-boot-1": {
+      "tone": "#f8e8f8"
+    },
+    "products/suede-ankle-boot-2": {
+      "tone": "#f8e8f8"
+    },
+    "products/suede-ankle-boot-3": {
+      "tone": "#f8f8f8"
+    },
+    "products/black-zip-ankle-boot-1": {
+      "tone": "#e8e8e8"
+    },
+    "products/black-zip-ankle-boot-2": {
+      "tone": "#e8e8e8"
+    },
+    "products/black-zip-ankle-boot-3": {
+      "tone": "#f8f8f8"
+    },
+    "products/chestnut-chelsea-boot-1": {
+      "tone": "#585858"
+    },
+    "products/chestnut-chelsea-boot-2": {
+      "tone": "#585858"
+    },
+    "products/chestnut-chelsea-boot-3": {
+      "tone": "#585858"
+    },
+    "products/black-slouch-boot-1": {
+      "tone": "#d8d8d8"
+    },
+    "products/black-slouch-boot-2": {
+      "tone": "#080808"
+    },
+    "products/black-slouch-boot-3": {
+      "tone": "#c8d8d8"
+    },
+    "editorial/hero": {
+      "tone": "#080808"
+    },
+    "editorial/campaign": {
+      "tone": "#c8b8b8"
+    },
+    "editorial/story": {
+      "tone": "#382818"
+    },
+    "editorial/collection-knitwear": {
+      "tone": "#d8d8d8"
+    },
+    "editorial/collection-outerwear": {
+      "tone": "#c8c8c8"
+    },
+    "editorial/collection-tailoring": {
+      "tone": "#f8f8e8"
+    },
+    "editorial/collection-dresses": {
+      "tone": "#f8f8f8"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+node_modules
+dist
+.cache
+playwright-report
+test-results
+*.local
+
+# Environment and credentials
+.env
+.env.*
+!.env.example
+
+# Logs, OS and editor files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.idea
+.vscode

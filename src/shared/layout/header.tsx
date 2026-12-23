@@ -1,0 +1,99 @@
+import { Heart, Menu, Search, ShoppingBag, User } from 'lucide-react'
+import { Link, NavLink } from 'react-router'
+import { useAuthStore } from '@/features/account/store'
+import { useCartCount } from '@/features/cart/hooks'
+import { useCartStore } from '@/features/cart/store'
+import { useWishlistStore } from '@/features/wishlist/store'
+import { cn } from '@/shared/lib/cn'
+import { useUiStore } from '@/shared/lib/ui-store'
+import { rememberOpener } from '@/shared/lib/focus-return'
+import { pluralize } from '@/shared/lib/format'
+import { Logo } from './logo'
+import { NAV_GROUPS, NAV_LINKS } from './nav-data'
+import { NavDropdown } from './nav-dropdown'
+
+const iconButton =
+  'relative flex size-11 items-center justify-center transition-colors hover:bg-sand-soft'
+
+function Badge({ count, bump }: { count: number; bump?: boolean }) {
+  if (count === 0) return null
+  return (
+    <span
+      aria-hidden
+      key={count}
+      className={cn(
+        'absolute right-0.5 top-0.5 flex min-w-[1.0625rem] items-center justify-center rounded-full bg-ink px-1 text-[0.625rem] font-medium leading-[1.0625rem] text-paper',
+        bump && 'animate-[bump_0.45s_var(--ease-luxe)]',
+      )}
+    >
+      {count}
+    </span>
+  )
+}
+
+export function Header() {
+  const cartCount = useCartCount()
+  const wishlistCount = useWishlistStore((state) => state.items.length)
+  const signedIn = useAuthStore((state) => state.session !== null)
+  const openCart = useCartStore((state) => state.openDrawer)
+  const setSearchOpen = useUiStore((state) => state.setSearchOpen)
+  const setMobileNavOpen = useUiStore((state) => state.setMobileNavOpen)
+  const topLink = ({ isActive }: { isActive: boolean }) =>
+    cn('flex h-[4.5rem] items-center whitespace-nowrap text-[0.75rem] font-medium uppercase tracking-[0.14em]', isActive ? 'text-ink' : 'text-ink-soft')
+
+  return (
+    <header className="sticky top-0 z-40 border-b border-line bg-paper/95 backdrop-blur supports-[backdrop-filter]:bg-paper/85">
+      {/* Below xl: menu button | logo | icons. From xl: logo | navigation | icons. */}
+      <div className="container-v relative grid h-[4.5rem] grid-cols-[1fr_auto_1fr] items-center xl:grid-cols-[auto_1fr_auto] xl:gap-10">
+        <div className="flex items-center xl:hidden">
+          <button type="button" onClick={(event) => { rememberOpener(event.currentTarget); setMobileNavOpen(true) }} aria-label="Open menu" className={cn(iconButton, '-ml-3')}>
+            <Menu className="size-[1.375rem]" strokeWidth={1.4} aria-hidden />
+          </button>
+        </div>
+
+        <Logo />
+
+        <nav aria-label="Primary" className="hidden xl:block">
+          <ul className="flex items-center justify-center gap-8">
+            <li>
+              <NavLink to={NAV_LINKS.newIn.to} className={topLink} end>
+                <span className="link-underline">{NAV_LINKS.newIn.label}</span>
+              </NavLink>
+            </li>
+            {NAV_GROUPS.map((group) => (
+              <NavDropdown key={group.label} group={group} />
+            ))}
+            <li>
+              <NavLink to={NAV_LINKS.bestSellers.to} className={topLink}>
+                <span className="link-underline">{NAV_LINKS.bestSellers.label}</span>
+              </NavLink>
+            </li>
+            <li>
+              <NavLink to={NAV_LINKS.sale.to} className={topLink}>
+                <span className="link-underline">{NAV_LINKS.sale.label}</span>
+              </NavLink>
+            </li>
+          </ul>
+        </nav>
+
+        {/* Right: utility icons */}
+        <div className="flex items-center justify-end">
+          <button type="button" onClick={(event) => { rememberOpener(event.currentTarget); setSearchOpen(true) }} aria-label="Search" className={iconButton}>
+            <Search className="size-[1.25rem]" strokeWidth={1.4} aria-hidden />
+          </button>
+          <Link to={signedIn ? '/account' : '/sign-in'} aria-label={signedIn ? 'Your account' : 'Sign in'} className={cn(iconButton, 'hidden sm:flex')}>
+            <User className="size-[1.25rem]" strokeWidth={1.4} aria-hidden />
+          </Link>
+          <Link to="/wishlist" aria-label={wishlistCount > 0 ? `Wishlist, ${pluralize(wishlistCount, 'item')}` : 'Wishlist'} className={cn(iconButton, 'hidden sm:flex')}>
+            <Heart className="size-[1.25rem]" strokeWidth={1.4} aria-hidden />
+            <Badge count={wishlistCount} />
+          </Link>
+          <button type="button" onClick={(event) => { rememberOpener(event.currentTarget); openCart() }} aria-label={cartCount > 0 ? `Open shopping bag, ${pluralize(cartCount, 'item')}` : 'Open shopping bag'} className={cn(iconButton, '-mr-3')}>
+            <ShoppingBag className="size-[1.25rem]" strokeWidth={1.4} aria-hidden />
+            <Badge count={cartCount} bump />
+          </button>
+        </div>
+      </div>
+    </header>
+  )
+}

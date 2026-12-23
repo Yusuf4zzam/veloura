@@ -1,0 +1,287 @@
+{
+  "license": "Unsplash License (https://unsplash.com/license) — free to use, no attribution required; credited here as a courtesy.",
+  "credits": [
+    {
+      "key": "cloud-rib-jumper",
+      "kind": "products",
+      "by": "valnastudio",
+      "url": "https://unsplash.com/photos/388dd92a4c3f"
+    },
+    {
+      "key": "cocoa-merino-crewneck",
+      "kind": "products",
+      "by": "yuliia_pak",
+      "url": "https://unsplash.com/photos/e7cc9e681226"
+    },
+    {
+      "key": "terracotta-raglan-knit",
+      "kind": "products",
+      "by": "yuliia_pak",
+      "url": "https://unsplash.com/photos/dc002c421c33"
+    },
+    {
+      "key": "halo-mohair-sweater",
+      "kind": "products",
+      "by": "yuliia_pak",
+      "url": "https://unsplash.com/photos/b42a55d72003"
+    },
+    {
+      "key": "fair-isle-yoke-cardigan",
+      "kind": "products",
+      "by": "aeriksson",
+      "url": "https://unsplash.com/photos/1181291b9503"
+    },
+    {
+      "key": "ribbed-crop-cardigan",
+      "kind": "products",
+      "by": "sherry_terry",
+      "url": "https://unsplash.com/photos/9fbdffb346b3"
+    },
+    {
+      "key": "classic-belted-trench",
+      "kind": "products",
+      "by": "danafarouk",
+      "url": "https://unsplash.com/photos/0c4e91f96232"
+    },
+    {
+      "key": "camel-overcoat",
+      "kind": "products",
+      "by": "chernus_tr",
+      "url": "https://unsplash.com/photos/c0498317e145"
+    },
+    {
+      "key": "tan-wrap-coat",
+      "kind": "products",
+      "by": "stachmann",
+      "url": "https://unsplash.com/photos/8959be9622fd"
+    },
+    {
+      "key": "raw-denim-trucker",
+      "kind": "products",
+      "by": "smokthebikini",
+      "url": "https://unsplash.com/photos/fcece27cdbb7"
+    },
+    {
+      "key": "indigo-denim-overshirt",
+      "kind": "products",
+      "by": "dascal",
+      "url": "https://unsplash.com/photos/991174c11425"
+    },
+    {
+      "key": "houndstooth-blazer",
+      "kind": "products",
+      "by": "laurachouette",
+      "url": "https://unsplash.com/photos/2a8875faa7fd"
+    },
+    {
+      "key": "sand-oversized-blazer",
+      "kind": "products",
+      "by": "svsokolov",
+      "url": "https://unsplash.com/photos/530277eb4fbd"
+    },
+    {
+      "key": "poplin-pocket-shirt",
+      "kind": "products",
+      "by": "marcc",
+      "url": "https://unsplash.com/photos/4f12b446d487"
+    },
+    {
+      "key": "oversized-poplin-shirt",
+      "kind": "products",
+      "by": "yuli_superson",
+      "url": "https://unsplash.com/photos/12615d80396c"
+    },
+    {
+      "key": "fine-rib-mock-neck",
+      "kind": "products",
+      "by": "parsaforoughi",
+      "url": "https://unsplash.com/photos/1c1b077dbb9b"
+    },
+    {
+      "key": "ivory-turtleneck",
+      "kind": "products",
+      "by": "artosuraj",
+      "url": "https://unsplash.com/photos/5169714b3632"
+    },
+    {
+      "key": "ochre-linen-trouser",
+      "kind": "products",
+      "by": "enginakyurt",
+      "url": "https://unsplash.com/photos/9f54f069b43f"
+    },
+    {
+      "key": "sand-wide-leg-trouser",
+      "kind": "products",
+      "by": "enginakyurt",
+      "url": "https://unsplash.com/photos/71692f0e86be"
+    },
+    {
+      "key": "sage-cropped-trouser",
+      "kind": "products",
+      "by": "enginakyurt",
+      "url": "https://unsplash.com/photos/4fce7246f844"
+    },
+    {
+      "key": "mauve-cropped-trouser",
+      "kind": "products",
+      "by": "enginakyurt",
+      "url": "https://unsplash.com/photos/ebee1a8b4f23"
+    },
+    {
+      "key": "tobacco-linen-trouser",
+      "kind": "products",
+      "by": "enginakyurt",
+      "url": "https://unsplash.com/photos/bb52ba37759b"
+    },
+    {
+      "key": "ochre-linen-dress",
+      "kind": "products",
+      "by": "farol106",
+      "url": "https://unsplash.com/photos/fe4861daa915"
+    },
+    {
+      "key": "champagne-lace-slip",
+      "kind": "products",
+      "by": "enginakyurt",
+      "url": "https://unsplash.com/photos/6d3f6b07a749"
+    },
+    {
+      "key": "white-broderie-mini",
+      "kind": "products",
+      "by": "shirokov",
+      "url": "https://unsplash.com/photos/742d185b0f36"
+    },
+    {
+      "key": "saffron-chiffon-maxi",
+      "kind": "products",
+      "by": "mluotio83",
+      "url": "https://unsplash.com/photos/c823016e6c57"
+    },
+    {
+      "key": "orchid-print-maxi",
+      "kind": "products",
+      "by": "anamnesis33",
+      "url": "https://unsplash.com/photos/4806c8ffd3e6"
+    },
+    {
+      "key": "dove-mini-satchel",
+      "kind": "products",
+      "by": "mostafa_mahmoudi24",
+      "url": "https://unsplash.com/photos/a8f8341084e6"
+    },
+    {
+      "key": "teal-top-handle-bag",
+      "kind": "products",
+      "by": "dreamcatchlight",
+      "url": "https://unsplash.com/photos/ad4803739b7c"
+    },
+    {
+      "key": "tan-leather-tote",
+      "kind": "products",
+      "by": "uglug",
+      "url": "https://unsplash.com/photos/e86af76d57de"
+    },
+    {
+      "key": "cognac-boston-bag",
+      "kind": "products",
+      "by": "personal_graphic",
+      "url": "https://unsplash.com/photos/66dd1eb77391"
+    },
+    {
+      "key": "espresso-satchel",
+      "kind": "products",
+      "by": "sadkov26",
+      "url": "https://unsplash.com/photos/24c87f552a77"
+    },
+    {
+      "key": "crystal-acetate-sunglasses",
+      "kind": "products",
+      "by": "sebcomantravel",
+      "url": "https://unsplash.com/photos/f96470509666"
+    },
+    {
+      "key": "noir-square-sunglasses",
+      "kind": "products",
+      "by": "lucasgwendt",
+      "url": "https://unsplash.com/photos/0f646f318053"
+    },
+    {
+      "key": "tortoise-cat-eye",
+      "kind": "products",
+      "by": "apostolosv",
+      "url": "https://unsplash.com/photos/648fb00b2ed1"
+    },
+    {
+      "key": "gold-aviator",
+      "kind": "products",
+      "by": "habibdadkhah",
+      "url": "https://unsplash.com/photos/4a8c2147b857"
+    },
+    {
+      "key": "suede-ankle-boot",
+      "kind": "products",
+      "by": "mostafa_mahmoudi24",
+      "url": "https://unsplash.com/photos/4fc7dac4bb16"
+    },
+    {
+      "key": "black-zip-ankle-boot",
+      "kind": "products",
+      "by": "mostafa_mahmoudi24",
+      "url": "https://unsplash.com/photos/d0654d81aa30"
+    },
+    {
+      "key": "chestnut-chelsea-boot",
+      "kind": "products",
+      "by": "husien_bisky1",
+      "url": "https://unsplash.com/photos/f350ac29b3e9"
+    },
+    {
+      "key": "black-slouch-boot",
+      "kind": "products",
+      "by": "christineezhaang",
+      "url": "https://unsplash.com/photos/aa3e2702f510"
+    },
+    {
+      "key": "hero",
+      "kind": "editorial",
+      "by": "amirarsalann",
+      "url": "https://unsplash.com/photos/e19fe6a01851"
+    },
+    {
+      "key": "campaign",
+      "kind": "editorial",
+      "by": "davidbvnjo",
+      "url": "https://unsplash.com/photos/a3cc453ae9d6"
+    },
+    {
+      "key": "story",
+      "kind": "editorial",
+      "by": "whoishaleylawrence",
+      "url": "https://unsplash.com/photos/f87e671974ee"
+    },
+    {
+      "key": "collection-knitwear",
+      "kind": "editorial",
+      "by": "giulia_bertelli",
+      "url": "https://unsplash.com/photos/5645e76a3a8e"
+    },
+    {
+      "key": "collection-outerwear",
+      "kind": "editorial",
+      "by": "theawguide",
+      "url": "https://unsplash.com/photos/9e35280fd6b1"
+    },
+    {
+      "key": "collection-tailoring",
+      "kind": "editorial",
+      "by": "waylonhobson",
+      "url": "https://unsplash.com/photos/accea37308c8"
+    },
+    {
+      "key": "collection-dresses",
+      "kind": "editorial",
+      "by": "gracamateusassane",
+      "url": "https://unsplash.com/photos/360b28c941ea"
+    }
+  ]
+}
