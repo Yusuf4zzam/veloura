@@ -1,13 +1,8 @@
-import { SlidersHorizontal } from 'lucide-react'
-import { lazy, Suspense } from 'react'
 import { Link } from 'react-router'
 import { CATEGORY_META } from '@/features/catalog/taxonomy'
 import { CATEGORY_SLUGS } from '@/features/catalog/types'
-import { Dialog, DialogTrigger } from '@/shared/ui/dialog'
+import { DemoToolsLauncher } from '@/features/demo/demo-tools-launcher'
 import { Logo } from './logo'
-
-// Demo tools are opened on request, so the modal and the select, switch and confirmation it needs load on first use.
-const DemoTools = lazy(() => import('@/features/demo/demo-tools').then((module) => ({ default: module.DemoTools })))
 
 const columns = [
   {
@@ -72,16 +67,7 @@ export function Footer() {
           <p>
             © 2026 Veloura. A portfolio demo storefront: no real products are sold and no payments are processed.
           </p>
-          <Dialog>
-            <DialogTrigger asChild>
-              <button type="button" className="inline-flex min-h-11 items-center gap-2 uppercase tracking-[0.14em] hover:text-white">
-                <SlidersHorizontal className="size-3.5" aria-hidden /> Demo tools
-              </button>
-            </DialogTrigger>
-            <Suspense fallback={null}>
-              <DemoTools />
-            </Suspense>
-          </Dialog>
+          <DemoToolsLauncher />
         </div>
       </div>
     </footer>

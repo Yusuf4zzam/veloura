@@ -70,7 +70,7 @@ bag with a promo code and a placed order. Regenerate them with `npm run build &&
 
 ## Getting started
 
-Requires **Node 22.12 or newer** (`.nvmrc` pins 22).
+Requires **Node 22** (22.12 or newer; `engines` and `.nvmrc` both pin the 22 line).
 
 ```bash
 npm install
@@ -235,7 +235,7 @@ of it, so the gallery shows real framing differences without extra sources.
 - **No deployment.** This repository is not deployed and has no public URL. No git repository has been
   initialised.
 - **Node version.** Built and verified on Node 22.12.0, which is why dependency versions were chosen to
-  support it (Vite 7, ESLint 9, Vitest 4, React Router 7). Newer Node versions work too.
+  support it (Vite 7, ESLint 9, Vitest 4, React Router 7). `engines` pins the 22 line so local, CI and Vercel builds all use the same major version.
 - Automated accessibility coverage is partial (see [Testing](#testing)); no manual screen-reader audit.
 
 ## Licence
