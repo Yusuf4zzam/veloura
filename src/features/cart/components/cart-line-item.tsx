@@ -41,7 +41,7 @@ export function CartLineItem({ line, layout = 'drawer' }: CartLineItemProps) {
               remove(line.id)
               toast(`${line.name} removed from your bag`)
             }}
-            className={cn('flex size-10 shrink-0 items-center justify-center text-stone transition-colors hover:bg-sand-soft hover:text-ink', !page && '-mr-2 -mt-1')}
+            className={cn('flex size-10 shrink-0 items-center justify-center text-stone transition-colors motion-fast hover:bg-sand-soft hover:text-ink', !page && '-mr-2 -mt-1')}
           >
             <X className="size-4" strokeWidth={1.5} aria-hidden />
           </button>

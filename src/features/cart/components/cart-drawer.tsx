@@ -2,7 +2,7 @@ import { ShoppingBag } from 'lucide-react'
 import { useEffect } from 'react'
 import { Link, useLocation } from 'react-router'
 import { buttonVariants } from '@/shared/ui/button-variants'
-import { Dialog, DrawerContent } from '@/shared/ui/dialog'
+import { Sheet, SheetContent } from '@/shared/ui/sheet'
 import { EmptyState } from '@/shared/ui/empty-state'
 import { formatPrice } from '@/shared/lib/format'
 import { useCartTotals } from '../hooks'
@@ -22,8 +22,8 @@ export function CartDrawer() {
   }, [location.pathname, close])
 
   return (
-    <Dialog open={open} onOpenChange={(value) => (value ? undefined : close())}>
-      <DrawerContent
+    <Sheet open={open} onOpenChange={(value) => (value ? undefined : close())}>
+      <SheetContent
         title={`Your bag${totals.itemCount ? ` (${totals.itemCount})` : ''}`}
         footer={
           lines.length > 0 ? (
@@ -61,7 +61,7 @@ export function CartDrawer() {
             </ul>
           </div>
         )}
-      </DrawerContent>
-    </Dialog>
+      </SheetContent>
+    </Sheet>
   )
 }

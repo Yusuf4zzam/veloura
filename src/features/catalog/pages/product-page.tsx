@@ -1,9 +1,9 @@
-import { ChevronDown } from 'lucide-react'
-import { useEffect, type ReactNode } from 'react'
+import { useEffect } from 'react'
 import { Link, useParams } from 'react-router'
 import { ApiError } from '@/shared/lib/api'
 import { useSeo } from '@/shared/hooks/use-seo'
 import { discountPercent } from '@/shared/lib/format'
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/shared/ui/accordion'
 import { Breadcrumbs } from '@/shared/ui/breadcrumbs'
 import { buttonVariants } from '@/shared/ui/button-variants'
 import { EmptyState } from '@/shared/ui/empty-state'
@@ -20,18 +20,6 @@ import { useProduct, useProductsBySlug, useRelatedProducts } from '../queries'
 import { useRecentlyViewed } from '../recently-viewed'
 import { CATEGORY_META } from '../taxonomy'
 import type { Product } from '../types'
-
-function Accordion({ title, children, defaultOpen = false }: { title: string; children: ReactNode; defaultOpen?: boolean }) {
-  return (
-    <details open={defaultOpen} className="group border-b border-line">
-      <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between text-[0.75rem] font-medium uppercase tracking-[0.16em] [&::-webkit-details-marker]:hidden">
-        {title}
-        <ChevronDown className="size-4 transition-transform duration-300 group-open:rotate-180" aria-hidden />
-      </summary>
-      <div className="pb-6 text-[0.875rem] text-ink-soft">{children}</div>
-    </details>
-  )
-}
 
 function ProductSkeleton() {
   return (
@@ -156,17 +144,25 @@ export function ProductPage() {
             <PurchasePanel key={item.id} product={item} />
 
             <div className="mt-10 border-t border-line">
-              <Accordion title="Details & care" defaultOpen>
-                <ul className="list-disc space-y-1.5 pl-5">
-                  {item.details.map((detail) => (
-                    <li key={detail}>{detail}</li>
-                  ))}
-                </ul>
-              </Accordion>
-              <Accordion title="Shipping & returns">
-                <p>Orders over $200 ship free (standard, 3–5 working days). Express and next-day delivery are available at checkout.</p>
-                <p className="mt-3">Not quite right? Return unworn items with their tags within 30 days for a full refund. Returns are free.</p>
-                <p className="mt-3"><Link to="/pages/shipping-returns" className="underline underline-offset-4">Read the full policy</Link></p>
+              <Accordion type="multiple" defaultValue={['details']}>
+                <AccordionItem value="details">
+                  <AccordionTrigger className="min-h-14">Details &amp; care</AccordionTrigger>
+                  <AccordionContent className="pb-6 text-[0.875rem] text-ink-soft">
+                    <ul className="list-disc space-y-1.5 pl-5">
+                      {item.details.map((detail) => (
+                        <li key={detail}>{detail}</li>
+                      ))}
+                    </ul>
+                  </AccordionContent>
+                </AccordionItem>
+                <AccordionItem value="shipping">
+                  <AccordionTrigger className="min-h-14">Shipping &amp; returns</AccordionTrigger>
+                  <AccordionContent className="pb-6 text-[0.875rem] text-ink-soft">
+                    <p>Orders over $200 ship free (standard, 3–5 working days). Express and next-day delivery are available at checkout.</p>
+                    <p className="mt-3">Not quite right? Return unworn items with their tags within 30 days for a full refund. Returns are free.</p>
+                    <p className="mt-3"><Link to="/pages/shipping-returns" className="underline underline-offset-4">Read the full policy</Link></p>
+                  </AccordionContent>
+                </AccordionItem>
               </Accordion>
             </div>
           </div>

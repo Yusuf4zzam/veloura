@@ -1,4 +1,4 @@
-import { expect, test } from './support'
+import { expect, pickOption, test } from './support'
 
 test.describe('browsing, filtering and sorting', () => {
   test('home page leads into the shop and a product', async ({ page }) => {
@@ -54,7 +54,7 @@ test.describe('browsing, filtering and sorting', () => {
     await expect(page.getByRole('region', { name: 'Active filters' })).toBeVisible()
     await page.reload()
     await expect(page.getByRole('region', { name: 'Active filters' })).toBeVisible()
-    await expect(page.getByLabel('Sort products')).toHaveValue('price-asc')
+    await expect(page.getByRole('combobox', { name: 'Sort products' })).toHaveText('Price: low to high')
 
     // "Clear all" removes filters but keeps the chosen sort order.
     await page.getByRole('region', { name: 'Active filters' }).getByRole('button', { name: 'Clear all' }).click()
@@ -70,13 +70,13 @@ test.describe('browsing, filtering and sorting', () => {
       return text.map((t) => Number(/\$([\d,]+(?:\.\d{2})?)/.exec(t)?.[1]?.replace(',', ''))).filter((n) => !Number.isNaN(n))
     }
 
-    await page.getByLabel('Sort products').selectOption('price-asc')
+    await pickOption(page, 'Sort products', 'Price: low to high')
     await expect(page).toHaveURL(/sort=price-asc/)
     await expect.poll(async () => (await prices())[0]).toBe(78)
     const ascending = await prices()
     expect(ascending).toEqual([...ascending].sort((a, b) => a - b))
 
-    await page.getByLabel('Sort products').selectOption('price-desc')
+    await pickOption(page, 'Sort products', 'Price: high to low')
     await expect.poll(async () => (await prices())[0]).toBe(520)
   })
 

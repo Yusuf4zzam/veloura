@@ -19,7 +19,7 @@ export function QuantityStepper({ value, min = 1, max, onChange, label, compact 
         aria-label={`Decrease quantity of ${label}`}
         onClick={() => onChange(value - 1)}
         disabled={value <= min}
-        className={cn(size, 'flex items-center justify-center transition-colors hover:bg-sand-soft disabled:text-sand disabled:hover:bg-transparent')}
+        className={cn(size, 'flex items-center justify-center transition-colors motion-fast hover:bg-sand-soft disabled:text-sand disabled:hover:bg-transparent')}
       >
         <Minus className="size-3.5" aria-hidden />
       </button>
@@ -31,7 +31,7 @@ export function QuantityStepper({ value, min = 1, max, onChange, label, compact 
         aria-label={`Increase quantity of ${label}`}
         onClick={() => onChange(value + 1)}
         disabled={value >= max}
-        className={cn(size, 'flex items-center justify-center transition-colors hover:bg-sand-soft disabled:text-sand disabled:hover:bg-transparent')}
+        className={cn(size, 'flex items-center justify-center transition-colors motion-fast hover:bg-sand-soft disabled:text-sand disabled:hover:bg-transparent')}
       >
         <Plus className="size-3.5" aria-hidden />
       </button>

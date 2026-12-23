@@ -37,7 +37,7 @@ export function WishlistButton({ product, className, variant = 'icon' }: Wishlis
         type="button"
         onClick={onClick}
         aria-pressed={saved}
-        className={cn('inline-flex h-12 items-center justify-center gap-2.5 border border-ink px-6 text-[0.75rem] font-medium uppercase tracking-[0.14em] transition-colors hover:bg-ink hover:text-paper', className)}
+        className={cn('inline-flex h-12 items-center justify-center gap-2.5 border border-ink px-6 text-[0.75rem] font-medium uppercase tracking-[0.14em] transition-colors motion-fast hover:bg-ink hover:text-paper', className)}
       >
         <Heart className={cn('size-4', saved && 'fill-current')} aria-hidden />
         {saved ? 'Saved to wishlist' : 'Add to wishlist'}
@@ -51,9 +51,9 @@ export function WishlistButton({ product, className, variant = 'icon' }: Wishlis
       onClick={onClick}
       aria-pressed={saved}
       aria-label={label}
-      className={cn('flex size-11 items-center justify-center bg-paper/90 text-ink backdrop-blur transition-colors hover:bg-white', className)}
+      className={cn('flex size-11 items-center justify-center bg-paper/90 text-ink backdrop-blur transition-colors motion-fast hover:bg-white', className)}
     >
-      <Heart className={cn('size-[1.125rem] transition-transform duration-300', saved && 'scale-110 fill-brick text-brick')} strokeWidth={1.5} aria-hidden />
+      <Heart className={cn('size-[1.125rem] transition-transform motion-base', saved && 'scale-110 fill-brick text-brick')} strokeWidth={1.5} aria-hidden />
     </button>
   )
 }

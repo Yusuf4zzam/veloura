@@ -12,7 +12,7 @@ interface PaginationProps {
 
 export function Pagination({ page, pageCount, hrefFor }: PaginationProps) {
   if (pageCount <= 1) return null
-  const item = 'flex size-11 items-center justify-center text-[0.8125rem] transition-colors'
+  const item = 'flex size-11 items-center justify-center text-[0.8125rem] transition-colors motion-fast'
   return (
     <nav aria-label="Pagination" className="mt-16 flex justify-center">
       <ul className="flex items-center gap-1">

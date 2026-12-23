@@ -34,7 +34,7 @@ export function ProductGallery({ images, badge }: ProductGalleryProps) {
     if (Math.abs(distance) >= SWIPE_DISTANCE) go(active + (distance < 0 ? 1 : -1))
   }
 
-  const arrow = 'absolute top-1/2 flex size-11 -translate-y-1/2 items-center justify-center bg-paper/90 text-ink backdrop-blur transition-opacity hover:bg-white focus-visible:opacity-100 lg:opacity-0 lg:group-hover/gallery:opacity-100'
+  const arrow = 'absolute top-1/2 flex size-11 -translate-y-1/2 items-center justify-center bg-paper/90 text-ink backdrop-blur transition-opacity motion-fast hover:bg-white focus-visible:opacity-100 lg:opacity-0 lg:group-hover/gallery:opacity-100'
 
   return (
     <div className="flex flex-col-reverse gap-3 lg:flex-row lg:gap-4">
@@ -46,7 +46,7 @@ export function ProductGallery({ images, badge }: ProductGalleryProps) {
               onClick={() => go(index)}
               aria-label={`Show image ${index + 1} of ${count}`}
               aria-current={index === active}
-              className={cn('block w-full border-b-2 transition-opacity', index === active ? 'border-ink' : 'border-transparent opacity-60 hover:opacity-100')}
+              className={cn('block w-full border-b-2 transition-opacity motion-fast', index === active ? 'border-ink' : 'border-transparent opacity-60 hover:opacity-100')}
             >
               <ProductImage imageKey={image.key} alt="" sizes="80px" />
             </button>
@@ -65,7 +65,7 @@ export function ProductGallery({ images, badge }: ProductGalleryProps) {
             <div
               key={image.key}
               aria-hidden={index !== active}
-              className={cn('absolute inset-0 transition-opacity duration-500 ease-[var(--ease-luxe)]', index === active ? 'opacity-100' : 'pointer-events-none opacity-0')}
+              className={cn('absolute inset-0 transition-opacity motion-slow', index === active ? 'opacity-100' : 'pointer-events-none opacity-0')}
             >
               <ProductImage
                 imageKey={image.key}

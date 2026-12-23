@@ -1,10 +1,13 @@
 import { SlidersHorizontal } from 'lucide-react'
+import { lazy, Suspense } from 'react'
 import { Link } from 'react-router'
 import { CATEGORY_META } from '@/features/catalog/taxonomy'
 import { CATEGORY_SLUGS } from '@/features/catalog/types'
-import { DemoTools } from '@/features/demo/demo-tools'
 import { Dialog, DialogTrigger } from '@/shared/ui/dialog'
 import { Logo } from './logo'
+
+// Demo tools are opened on request, so the modal and the select, switch and confirmation it needs load on first use.
+const DemoTools = lazy(() => import('@/features/demo/demo-tools').then((module) => ({ default: module.DemoTools })))
 
 const columns = [
   {
@@ -54,7 +57,7 @@ export function Footer() {
                 <ul className="mt-5 space-y-1">
                   {column.links.map((link) => (
                     <li key={link.label}>
-                      <Link to={link.to} className="flex min-h-9 items-center text-[0.875rem] text-paper/90 transition-colors hover:text-white">
+                      <Link to={link.to} className="flex min-h-9 items-center text-[0.875rem] text-paper/90 transition-colors motion-fast hover:text-white">
                         <span className="link-underline">{link.label}</span>
                       </Link>
                     </li>
@@ -75,7 +78,9 @@ export function Footer() {
                 <SlidersHorizontal className="size-3.5" aria-hidden /> Demo tools
               </button>
             </DialogTrigger>
-            <DemoTools />
+            <Suspense fallback={null}>
+              <DemoTools />
+            </Suspense>
           </Dialog>
         </div>
       </div>

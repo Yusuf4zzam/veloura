@@ -43,7 +43,7 @@ export function ProductCard({ product, priority = false, sizes = '(min-width: 10
               imageKey={secondary.key}
               alt=""
               sizes={sizes}
-              className="!absolute inset-0 opacity-0 transition-opacity duration-500 ease-[var(--ease-luxe)] group-hover:opacity-100 max-[1023px]:hidden"
+              className="!absolute inset-0 opacity-0 transition-opacity motion-slow group-hover:opacity-100 max-[1023px]:hidden"
               style={{ aspectRatio: 'auto' }}
             />
           ) : null}
@@ -52,7 +52,7 @@ export function ProductCard({ product, priority = false, sizes = '(min-width: 10
           </div>
         </div>
       </Link>
-      <WishlistButton product={product} className="absolute right-2 top-2 opacity-100 transition-opacity duration-300 lg:opacity-0 lg:focus-visible:opacity-100 lg:group-hover:opacity-100" />
+      <WishlistButton product={product} className="absolute right-2 top-2 opacity-100 transition-opacity motion-base lg:opacity-0 lg:focus-visible:opacity-100 lg:group-hover:opacity-100" />
       <div className="mt-4 flex items-start justify-between gap-3">
         <div className="min-w-0">
           <h3 className="font-display text-[1.0625rem] leading-snug tracking-normal">

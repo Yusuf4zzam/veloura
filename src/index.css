@@ -21,7 +21,10 @@
   --color-brick: #8e3b2b;
   --color-moss: #3f5b45;
 
+  /* Motion easing. Enter with ease-luxe (fast start, soft landing); leave with ease-exit; use ease-standard for in-place changes. */
   --ease-luxe: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
 
   --animate-fade-up: fade-up 0.6s var(--ease-luxe) both;
   --animate-bump: bump 0.45s var(--ease-luxe);
@@ -112,41 +115,96 @@
   .no-scrollbar::-webkit-scrollbar { display: none; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
+/* ── Motion system ──────────────────────────────────────────────────────────────
+   One scale of durations and three easings (see @theme). Components pick a step instead of inventing values:
+     fast  120ms  hover, press, small colour/opacity changes
+     base  200ms  popovers, selects, tooltips, accordions, chevrons
+     slow  320ms  drawers and modals entering   (exits run at --dur-exit, about 70% of entering)
+     image 700ms  imagery crossfades and hover zoom                                                    */
+:root {
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+  --dur-slow: 320ms;
+  --dur-exit: 180ms;
+  --dur-image: 700ms;
 }
 
-/* ── Overlay motion (Radix toggles data-state; Presence waits for these animations to end) ── */
+@utility motion-fast { transition-duration: var(--dur-fast); transition-timing-function: var(--ease-standard); }
+@utility motion-base { transition-duration: var(--dur-base); transition-timing-function: var(--ease-luxe); }
+@utility motion-slow { transition-duration: var(--dur-slow); transition-timing-function: var(--ease-luxe); }
+@utility motion-image { transition-duration: var(--dur-image); transition-timing-function: var(--ease-luxe); }
+
 @keyframes overlay-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes overlay-out { from { opacity: 1; } to { opacity: 0; } }
-@keyframes slide-in-right { from { transform: translateX(100%); } to { transform: translateX(0); } }
-@keyframes slide-out-right { from { transform: translateX(0); } to { transform: translateX(100%); } }
-@keyframes slide-in-left { from { transform: translateX(-100%); } to { transform: translateX(0); } }
-@keyframes slide-out-left { from { transform: translateX(0); } to { transform: translateX(-100%); } }
-@keyframes slide-in-bottom { from { transform: translateY(100%); } to { transform: translateY(0); } }
-@keyframes slide-out-bottom { from { transform: translateY(0); } to { transform: translateY(100%); } }
-@keyframes slide-in-top { from { transform: translateY(-24px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
-@keyframes slide-out-top { from { transform: translateY(0); opacity: 1; } to { transform: translateY(-24px); opacity: 0; } }
-@keyframes modal-in { from { opacity: 0; transform: translate(-50%, -48%) scale(0.98); } to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
-@keyframes modal-out { from { opacity: 1; transform: translate(-50%, -50%) scale(1); } to { opacity: 0; transform: translate(-50%, -48%) scale(0.98); } }
+@keyframes slide-in-right { from { translate: 100% 0; } to { translate: 0 0; } }
+@keyframes slide-out-right { from { translate: 0 0; } to { translate: 100% 0; } }
+@keyframes slide-in-left { from { translate: -100% 0; } to { translate: 0 0; } }
+@keyframes slide-out-left { from { translate: 0 0; } to { translate: -100% 0; } }
+@keyframes slide-in-bottom { from { translate: 0 100%; } to { translate: 0 0; } }
+@keyframes slide-out-bottom { from { translate: 0 0; } to { translate: 0 100%; } }
+@keyframes drop-in { from { opacity: 0; translate: 0 -16px; } to { opacity: 1; translate: 0 0; } }
+@keyframes drop-out { from { opacity: 1; translate: 0 0; } to { opacity: 0; translate: 0 -16px; } }
+@keyframes modal-in { from { opacity: 0; scale: 0.97; } to { opacity: 1; scale: 1; } }
+@keyframes modal-out { from { opacity: 1; scale: 1; } to { opacity: 0; scale: 0.97; } }
+@keyframes popper-in { from { opacity: 0; translate: var(--v-x, 0) var(--v-y, 0); scale: 0.97; } to { opacity: 1; translate: 0 0; scale: 1; } }
+@keyframes popper-out { from { opacity: 1; translate: 0 0; scale: 1; } to { opacity: 0; translate: var(--v-x, 0) var(--v-y, 0); scale: 0.97; } }
+@keyframes check-in { from { opacity: 0; scale: 0.6; } to { opacity: 1; scale: 1; } }
+/* overflow is only clipped while the height animates, so focus rings at the panel edge are never cut off at rest. */
+@keyframes collapse-down { from { height: 0; opacity: 0; overflow: hidden; } to { height: var(--v-height); opacity: 1; overflow: hidden; } }
+@keyframes collapse-up { from { height: var(--v-height); opacity: 1; overflow: hidden; } to { height: 0; opacity: 0; overflow: hidden; } }
 
+/* Radix sets data-state / data-side and keeps the element mounted until its exit animation ends. */
 @layer components {
-  .v-overlay[data-state='open'] { animation: overlay-in 0.3s var(--ease-luxe) both; }
-  .v-overlay[data-state='closed'] { animation: overlay-out 0.25s var(--ease-luxe) both; }
-  .v-sheet-right[data-state='open'] { animation: slide-in-right 0.42s var(--ease-luxe) both; }
-  .v-sheet-right[data-state='closed'] { animation: slide-out-right 0.3s var(--ease-luxe) both; }
-  .v-sheet-left[data-state='open'] { animation: slide-in-left 0.42s var(--ease-luxe) both; }
-  .v-sheet-left[data-state='closed'] { animation: slide-out-left 0.3s var(--ease-luxe) both; }
-  .v-sheet-bottom[data-state='open'] { animation: slide-in-bottom 0.42s var(--ease-luxe) both; }
-  .v-sheet-bottom[data-state='closed'] { animation: slide-out-bottom 0.3s var(--ease-luxe) both; }
-  .v-sheet-top[data-state='open'] { animation: slide-in-top 0.35s var(--ease-luxe) both; }
-  .v-sheet-top[data-state='closed'] { animation: slide-out-top 0.25s var(--ease-luxe) both; }
-  .v-modal[data-state='open'] { animation: modal-in 0.3s var(--ease-luxe) both; }
-  .v-modal[data-state='closed'] { animation: modal-out 0.2s var(--ease-luxe) both; }
+  .v-overlay[data-state='open'] { animation: overlay-in var(--dur-slow) var(--ease-luxe) both; }
+  .v-overlay[data-state='closed'] { animation: overlay-out var(--dur-exit) var(--ease-exit) both; }
+  .v-sheet-right[data-state='open'] { animation: slide-in-right var(--dur-slow) var(--ease-luxe) both; }
+  .v-sheet-right[data-state='closed'] { animation: slide-out-right var(--dur-exit) var(--ease-exit) both; }
+  .v-sheet-left[data-state='open'] { animation: slide-in-left var(--dur-slow) var(--ease-luxe) both; }
+  .v-sheet-left[data-state='closed'] { animation: slide-out-left var(--dur-exit) var(--ease-exit) both; }
+  .v-sheet-bottom[data-state='open'] { animation: slide-in-bottom var(--dur-slow) var(--ease-luxe) both; }
+  .v-sheet-bottom[data-state='closed'] { animation: slide-out-bottom var(--dur-exit) var(--ease-exit) both; }
+  .v-sheet-top[data-state='open'] { animation: drop-in var(--dur-slow) var(--ease-luxe) both; }
+  .v-sheet-top[data-state='closed'] { animation: drop-out var(--dur-exit) var(--ease-exit) both; }
+  .v-modal[data-state='open'] { animation: modal-in var(--dur-base) var(--ease-luxe) both; }
+  .v-modal[data-state='closed'] { animation: modal-out var(--dur-exit) var(--ease-exit) both; }
+
+  /* Select, dropdown and tooltip content: fade + a 4px nudge away from the trigger, scaling from the anchor point. */
+  .v-popper { transform-origin: var(--radix-popper-transform-origin); }
+  .v-popper[data-side='bottom'] { --v-y: -4px; }
+  .v-popper[data-side='top'] { --v-y: 4px; }
+  .v-popper[data-side='left'] { --v-x: 4px; }
+  .v-popper[data-side='right'] { --v-x: -4px; }
+  .v-popper[data-state='open'], .v-popper[data-state='delayed-open'], .v-popper[data-state='instant-open'] { animation: popper-in var(--dur-base) var(--ease-luxe) both; }
+  .v-popper[data-state='closed'] { animation: popper-out var(--dur-fast) var(--ease-exit) both; }
+
+  /* Accordion and collapsible panels. */
+  .v-collapse[data-state='open'] { animation: collapse-down var(--dur-base) var(--ease-luxe) backwards; }
+  .v-collapse[data-state='closed'] { animation: collapse-up var(--dur-base) var(--ease-standard) both; }
+  .v-collapse-accordion { --v-height: var(--radix-accordion-content-height); }
+  .v-collapse-collapsible { --v-height: var(--radix-collapsible-content-height); }
+
+    /* Check mark inside checkboxes: a quick pop when selected. */
+  .v-check[data-state='checked'] { animation: check-in var(--dur-fast) var(--ease-luxe) both; }
+
+  /* Validation messages grow into place instead of snapping in (the browser skips this when @starting-style is unsupported). */
+  .v-message { display: grid; grid-template-rows: 1fr; transition: grid-template-rows var(--dur-base) var(--ease-luxe), opacity var(--dur-base) var(--ease-luxe); }
+  .v-message > * { min-height: 0; overflow: hidden; }
+  @starting-style { .v-message { grid-template-rows: 0fr; opacity: 0; } }
+
+  /* Desktop mega menu: stays mounted so it can fade; visibility flips after the fade so it is never focusable while hidden. */
+  .v-mega { opacity: 0; visibility: hidden; translate: 0 -6px; transition: opacity var(--dur-base) var(--ease-luxe), translate var(--dur-base) var(--ease-luxe), visibility 0s linear var(--dur-base); }
+  .v-mega[data-state='open'] { opacity: 1; visibility: visible; translate: 0 0; transition-delay: 0s; }
+}
+
+/* Reduced motion: no travelling or scaling, only short fades so a change of state is still perceivable. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { scroll-behavior: auto !important; }
+  *:not(.animate-spin) { transition-duration: 0.01ms !important; }
+  .animate-fade-up, .animate-bump, .skeleton, .v-check { animation: none !important; }
+
+  .v-sheet-right, .v-sheet-left, .v-sheet-bottom, .v-sheet-top, .v-modal, .v-popper, .v-collapse { animation-name: overlay-in !important; animation-duration: var(--dur-fast) !important; animation-timing-function: linear !important; }
+  .v-sheet-right[data-state='closed'], .v-sheet-left[data-state='closed'], .v-sheet-bottom[data-state='closed'], .v-sheet-top[data-state='closed'],
+  .v-modal[data-state='closed'], .v-popper[data-state='closed'], .v-collapse[data-state='closed'] { animation-name: overlay-out !important; }
+  .v-overlay { animation-duration: var(--dur-fast) !important; }
 }

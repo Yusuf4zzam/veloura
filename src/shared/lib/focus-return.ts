@@ -6,6 +6,8 @@
 let opener: HTMLElement | null = null
 
 export function rememberOpener(element: Element | null = document.activeElement): void {
+  // Some browsers do not focus a button on click, leaving <body> active; never let that replace an explicit opener.
+  if (element === document.body) return
   opener = element instanceof HTMLElement ? element : null
 }
 

@@ -11,7 +11,7 @@ test.describe('demo account', () => {
     await expect(page.getByRole('heading', { name: /^Hello, / })).toBeVisible()
 
     await page.getByRole('button', { name: 'Sign out' }).click()
-    await expect(page).not.toHaveURL(/\/account/)
+    await expect(page).toHaveURL(/\/$/)
     await page.goto('/account')
     await expect(page).toHaveURL(/\/sign-in\?next=%2Faccount/)
   })

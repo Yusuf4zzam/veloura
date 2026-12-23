@@ -1,4 +1,4 @@
-import { expect, test, TRENCH } from './support'
+import { expect, pickOption, test, TRENCH } from './support'
 
 test.describe('wishlist', () => {
   test('saves from a product page, shows in the page and nav count, and persists', async ({ page }) => {
@@ -29,7 +29,7 @@ test.describe('wishlist', () => {
     await page.getByRole('button', { name: 'Move to bag' }).click()
     await expect(page.getByRole('alert')).toHaveText('Please select a size.')
 
-    await page.getByLabel(`Size for ${TRENCH.name}`).selectOption('M')
+    await pickOption(page, `Size for ${TRENCH.name}`, 'M')
     await page.getByRole('button', { name: 'Move to bag' }).click()
     await expect(page.getByRole('heading', { name: /wishlist is empty|nothing saved/i })).toBeVisible()
     await expect(page.getByRole('button', { name: 'Open shopping bag, 1 item' })).toBeVisible()

@@ -1,5 +1,5 @@
 import AxeBuilder from '@axe-core/playwright'
-import { expect, test as base, type Page } from '@playwright/test'
+import { expect, test as base, type Locator, type Page } from '@playwright/test'
 
 /**
  * Firefox reports requests that were cancelled because the test navigated away (page.goto, reload,
@@ -46,6 +46,34 @@ export async function choose(page: Page, name: string | RegExp, exact = false): 
 }
 
 /**
+ * Opens a Radix select by its accessible name and picks an option with the mouse, then waits for the popover to
+ * finish its exit animation so the next step never races it.
+ */
+export async function pickOption(page: Page, label: string | RegExp, option: string | RegExp): Promise<void> {
+  await page.getByRole('combobox', { name: label }).click()
+  await page.getByRole('option', { name: option, exact: typeof option === 'string' }).click()
+  await expect(page.getByRole('listbox')).toBeHidden()
+}
+
+/**
+ * Waits until keyboard focus is inside an overlay. Radix registers an overlay for Escape and focus trapping in an
+ * effect right after it appears, so a key sent the instant the element is visible can be missed. People never
+ * press keys that quickly; tests should wait for the same moment a person would.
+ */
+export async function waitForFocusInside(overlay: Locator): Promise<void> {
+  await expect.poll(() => overlay.evaluate((element) => element.contains(document.activeElement))).toBe(true)
+}
+
+/**
+ * Waits for an overlay's opening animation to finish. While a second overlay is still settling on top of another,
+ * Radix has not yet moved the Escape handler to the top layer, so a key sent within a few milliseconds reaches both.
+ * A person cannot press a key that quickly, so tests wait for the same moment.
+ */
+export async function waitForOverlaySettled(overlay: Locator): Promise<void> {
+  await overlay.evaluate((element) => Promise.all(element.getAnimations().map((animation) => animation.finished)))
+}
+
+/**
  * Some tests deliberately trigger an API error (404, 401, 402, 409). Chromium reports the failed
  * request as a console error, Firefox does not, so these are removed without asserting either way.
  */
@@ -83,7 +111,7 @@ export async function fillShipping(page: Page): Promise<void> {
   await page.getByLabel('City').fill('Portland')
   await page.getByLabel('State / region').fill('Oregon')
   await page.getByLabel('Postcode').fill('97205')
-  await page.getByLabel('Country').selectOption('United States')
+  await pickOption(page, 'Country', 'United States')
 }
 
 /** Walks the checkout from the contact step to the review step with cash on delivery. */

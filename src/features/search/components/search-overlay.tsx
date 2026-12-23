@@ -5,7 +5,7 @@ import { Link, useNavigate } from 'react-router'
 import { useSearchProducts } from '@/features/catalog/queries'
 import { Price } from '@/shared/ui/price'
 import { ProductImage } from '@/shared/ui/product-image'
-import { Dialog } from '@/shared/ui/dialog'
+import { Dialog, DialogOverlay } from '@/shared/ui/dialog'
 import { rememberOpener, restoreOpener } from '@/shared/lib/focus-return'
 import { useUiStore } from '@/shared/lib/ui-store'
 import { SUGGESTED_SEARCHES, useRecentSearches } from '../store'
@@ -52,7 +52,7 @@ function SearchBody({ onClose, inputRef }: { onClose: () => void; inputRef: RefO
     return () => document.removeEventListener('keydown', onKeyDown)
   }, [inputRef])
 
-  const chip = 'inline-flex min-h-11 items-center border border-line bg-white px-4 text-[0.8125rem] transition-colors hover:border-ink'
+  const chip = 'inline-flex min-h-11 items-center border border-line bg-white px-4 text-[0.8125rem] transition-colors motion-fast hover:border-ink'
 
   return (
     <div>
@@ -78,7 +78,7 @@ function SearchBody({ onClose, inputRef }: { onClose: () => void; inputRef: RefO
           className="h-16 min-w-0 flex-1 bg-transparent font-display text-2xl placeholder:text-stone-soft focus:outline-none focus-visible:outline-none sm:text-3xl [&::-webkit-search-cancel-button]:hidden"
         />
         {value ? (
-          <button type="button" onClick={() => { setValue(''); inputRef.current?.focus() }} aria-label="Clear search" className="flex size-11 items-center justify-center hover:bg-sand-soft">
+          <button type="button" onClick={() => { setValue(''); inputRef.current?.focus() }} aria-label="Clear search" className="flex size-11 items-center justify-center transition-[background-color,scale] motion-fast hover:bg-sand-soft active:scale-95">
             <X className="size-5" aria-hidden />
           </button>
         ) : null}
@@ -114,7 +114,7 @@ function SearchBody({ onClose, inputRef }: { onClose: () => void; inputRef: RefO
                       onClick={() => { record(trimmed); onClose() }}
                       className="group block"
                     >
-                      <ProductImage imageKey={product.images[0]?.key ?? product.slug} alt="" sizes="(min-width: 1024px) 15vw, 45vw" imgClassName="transition-transform duration-700 group-hover:scale-105" />
+                      <ProductImage imageKey={product.images[0]?.key ?? product.slug} alt="" sizes="(min-width: 1024px) 15vw, 45vw" imgClassName="transition-transform motion-image group-hover:scale-105" />
                       <span className="mt-3 block text-[0.875rem] leading-snug group-hover:underline">{product.name}</span>
                       <Price price={product.price} compareAtPrice={product.compareAtPrice} size="sm" />
                     </Link>
@@ -185,7 +185,7 @@ export function SearchOverlay() {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogPrimitive.Portal>
-        <DialogPrimitive.Overlay className="v-overlay fixed inset-0 z-50 bg-ink/45 backdrop-blur-[2px]" />
+        <DialogOverlay />
         <DialogPrimitive.Content
           aria-describedby={undefined}
           onCloseAutoFocus={restoreOpener}
@@ -197,7 +197,7 @@ export function SearchOverlay() {
         >
           <DialogPrimitive.Title className="sr-only">Search</DialogPrimitive.Title>
           <div className="container-v relative pb-2 pt-6 sm:pt-10">
-            <DialogPrimitive.Close aria-label="Close search" className="absolute right-3 top-2 flex size-11 items-center justify-center hover:bg-sand-soft sm:right-6 sm:top-3">
+            <DialogPrimitive.Close aria-label="Close search" className="absolute right-3 top-2 flex size-11 items-center justify-center transition-[background-color,scale] motion-fast hover:bg-sand-soft active:scale-95 sm:right-6 sm:top-3">
               <X className="size-5" strokeWidth={1.5} aria-hidden />
             </DialogPrimitive.Close>
             <div className="mx-auto max-w-5xl pt-6 sm:pt-4">

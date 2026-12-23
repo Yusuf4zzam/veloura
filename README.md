@@ -58,13 +58,13 @@ bag with a promo code and a placed order. Regenerate them with `npm run build &&
 | Area | Choice |
 | --- | --- |
 | UI | React 19, TypeScript (strict), Vite 7 |
-| Styling | Tailwind CSS 4, shadcn-style components on Radix primitives, `class-variance-authority` |
+| Styling | Tailwind CSS 4, shadcn/ui-style components on Radix primitives (Select, Checkbox, Radio Group, Switch, Accordion, Collapsible, Tooltip, Dropdown Menu, Dialog, Alert Dialog, Sheet), `class-variance-authority` |
 | Routing | React Router 7 (data router, every page lazy-loaded) |
 | Server state | TanStack Query 5 |
 | Client state | Zustand 5 (cart, wishlist, checkout draft, recent searches), `persist` middleware |
 | Forms | React Hook Form 7 + Zod 4 |
 | Mock API | MSW 2 (service worker) |
-| Unit and component tests | Vitest 3, React Testing Library, user-event |
+| Unit and component tests | Vitest 4, React Testing Library, user-event |
 | End-to-end tests | Playwright (Chromium via installed Chrome, Firefox, mobile Chrome emulation) + axe-core |
 | Type | Bodoni Moda (display), Instrument Sans (text), self-hosted via Fontsource |
 
@@ -165,21 +165,25 @@ Decisions worth knowing about:
   wishlist and checkout draft, persisted under versioned `veloura:*` keys.
 - **Mock API realism.** Latency, 4xx/5xx errors (422 validation, 402 declined card, 409 stock conflict,
   500 outage), and stock checks, all switchable from the footer *Demo tools*.
-- **Route-level code splitting** plus stable vendor chunks (`react`, `router`, `query`, `radix`).
+- **Route-level code splitting** plus stable vendor chunks (`react`, `router`, `query`). Radix primitives are split
+  by Rollup so route-only controls load with their route, and the footer *Demo tools* modal loads on first use.
+- **Motion system.** One scale of durations and three easings (`src/index.css`); overlays, popovers and
+  accordions animate with CSS only and fall back to short fades under `prefers-reduced-motion`.
 - **Layout stability.** All product images are 4:5, served as 480/800/1200 px WebP with `srcset`, explicit
   aspect ratios and lazy loading below the fold; the hero image is preloaded.
 
 ## Testing
 
-- **110 unit and component tests** in 14 files (Vitest): catalogue filtering, sorting, search ranking,
+- **116 unit and component tests** in 15 files (Vitest): catalogue filtering, sorting, search ranking,
   pagination, URL query round-trip, seed-data consistency, cart variants and quantity limits, promo and
   shipping rules, cart and wishlist persistence, checkout schemas (Luhn, expiry), step guards, order
   creation through the mock API (including tampered prices, stock conflicts and declined cards), and
-  components (quantity stepper, promo form, wishlist button, contact step).
-- **Playwright end-to-end**: 69 tests on Chromium (Google Chrome channel), 48 on Firefox, 5 on mobile Chrome
-  emulation, 122 executions in total. They cover browsing, filters and sorting, product selection and
+  components (quantity stepper, promo form, wishlist button, contact step, form controls).
+- **Playwright end-to-end**: 79 tests on Chromium (Google Chrome channel), 58 on Firefox, 5 on mobile Chrome
+  emulation, 142 executions in total. They cover browsing, filters and sorting, product selection and
   validation, quantity and stock limits, bag and promo, wishlist, search, the full checkout (cash and card,
-  validation, decline), order confirmation and history, accounts, mobile, responsive layout, and axe-core
+  validation, decline), order confirmation and history, accounts, mobile, responsive layout, keyboard use of
+  selects, menus, radio groups and dialogs, reduced motion, and axe-core
   WCAG 2.2 A/AA scans of every main page and dialog. Every test also fails if the browser logs a console
   error or an uncaught exception.
 - Accessibility and responsive scans run on Chromium only; the functional suites run on both engines.
@@ -191,7 +195,7 @@ technology.
 ## Accessibility
 
 Semantic landmarks, one `h1` per page, a skip link, labelled form fields with inline errors that are
-announced, visible focus styles, focus trapping and return in dialogs and drawers, `aria-live` regions for
+announced, visible focus styles, focus trapping and return in dialogs, drawers and menus, Radix keyboard support (arrow keys, typeahead, Escape) in selects and menus, `aria-live` regions for
 counts and search results, reduced-motion support, 44 px touch targets on primary controls, and text/background
 colours chosen to meet WCAG AA contrast.
 
@@ -231,7 +235,7 @@ of it, so the gallery shows real framing differences without extra sources.
 - **No deployment.** This repository is not deployed and has no public URL. No git repository has been
   initialised.
 - **Node version.** Built and verified on Node 22.12.0, which is why dependency versions were chosen to
-  support it (Vite 7, ESLint 9, Vitest 3, React Router 7). Newer Node versions work too.
+  support it (Vite 7, ESLint 9, Vitest 4, React Router 7). Newer Node versions work too.
 - Automated accessibility coverage is partial (see [Testing](#testing)); no manual screen-reader audit.
 
 ## Licence

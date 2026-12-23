@@ -106,7 +106,7 @@ export function HomePage() {
                   alt={collection.alt}
                   sizes="(min-width: 1024px) 40vw, 100vw"
                   className={index === 0 ? 'lg:!aspect-auto lg:h-full lg:min-h-[44rem]' : 'lg:!aspect-[16/10]'}
-                  imgClassName="transition-transform duration-[1200ms] ease-[var(--ease-luxe)] group-hover:scale-[1.04]"
+                  imgClassName="transition-transform motion-image group-hover:scale-[1.04]"
                 />
                 <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/75 via-ink/30 to-transparent p-6 pt-20 text-paper" data-on-dark>
                   <h3 className="text-3xl">{collection.title}</h3>

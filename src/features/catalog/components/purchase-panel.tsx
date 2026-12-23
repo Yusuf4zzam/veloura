@@ -82,7 +82,7 @@ export function PurchasePanel({ product }: { product: Product }) {
                 <span className="sr-only">{option.name}</span>
                 <span
                   aria-hidden
-                  className="block size-11 rounded-full border border-transparent p-[5px] transition-colors peer-checked:border-ink peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ink"
+                  className="block size-11 rounded-full border border-transparent p-[5px] transition-colors motion-fast peer-checked:border-ink peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ink"
                 >
                   <span className="block size-full rounded-full border border-ink/15" style={{ backgroundColor: option.hex }} />
                 </span>
@@ -122,7 +122,7 @@ export function PurchasePanel({ product }: { product: Product }) {
                     />
                     <span
                       className={cn(
-                        'flex h-12 items-center justify-center border text-[0.875rem] transition-colors peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ink',
+                        'flex h-12 items-center justify-center border text-[0.875rem] transition-colors motion-fast peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ink',
                         unavailable
                           ? 'border-line bg-sand-soft/50 text-stone-soft line-through'
                           : 'border-line bg-white hover:border-ink peer-checked:border-ink peer-checked:bg-ink peer-checked:text-paper',

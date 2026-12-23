@@ -23,6 +23,7 @@ test.describe('mobile', () => {
     await expect(drawer.getByRole('button', { name: /show 6 results/i })).toBeVisible()
     await drawer.getByRole('button', { name: /show 6 results/i }).click()
     await expect(drawer).toBeHidden()
+    await expect(page.getByRole('button', { name: /^Filters/ })).toBeFocused()
 
     await expect(page).toHaveURL(/category=knitwear/)
     await expect(page.getByRole('button', { name: /^Filters \(1\)/ })).toBeVisible()

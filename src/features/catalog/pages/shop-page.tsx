@@ -1,4 +1,4 @@
-import * as DialogPrimitive from '@radix-ui/react-dialog'
+import { DialogClose } from '@/shared/ui/dialog'
 import { SlidersHorizontal } from 'lucide-react'
 import { useCallback, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
@@ -7,7 +7,8 @@ import { pluralize } from '@/shared/lib/format'
 import { cn } from '@/shared/lib/cn'
 import { Breadcrumbs } from '@/shared/ui/breadcrumbs'
 import { Button } from '@/shared/ui/button'
-import { Dialog, DrawerContent } from '@/shared/ui/dialog'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/shared/ui/select'
+import { Sheet, SheetContent } from '@/shared/ui/sheet'
 import { EmptyState } from '@/shared/ui/empty-state'
 import { ErrorState } from '@/shared/ui/error-state'
 import { Pagination } from '@/shared/ui/pagination'
@@ -87,7 +88,7 @@ export function ShopPage() {
                 <Link
                   to={item.slug ? `/shop?category=${item.slug}` : '/shop'}
                   aria-current={active ? 'page' : undefined}
-                  className={cn('flex h-11 items-center whitespace-nowrap border px-5 text-[0.75rem] font-medium uppercase tracking-[0.14em] transition-colors', active ? 'border-ink bg-ink text-paper' : 'border-line bg-white hover:border-ink')}
+                  className={cn('flex h-11 items-center whitespace-nowrap border px-5 text-[0.75rem] font-medium uppercase tracking-[0.14em] transition-colors motion-fast', active ? 'border-ink bg-ink text-paper' : 'border-line bg-white hover:border-ink')}
                 >
                   {item.name}
                 </Link>
@@ -108,17 +109,16 @@ export function ShopPage() {
           </Button>
           <div className="flex min-w-0 flex-1 items-center gap-3 sm:flex-none">
             <label htmlFor="sort" className="hidden text-[0.75rem] uppercase tracking-[0.14em] text-stone sm:block">Sort by</label>
-            <select
-              id="sort"
-              value={query.sort}
-              onChange={(event) => update({ sort: event.target.value as SortKey })}
-              aria-label="Sort products"
-              className="h-11 min-w-0 flex-1 border border-line bg-white px-3 pr-8 text-[0.8125rem] focus:border-ink focus:outline-none focus:ring-1 focus:ring-ink"
-            >
-              {SORT_OPTIONS.map((option) => (
-                <option key={option.value} value={option.value}>{option.label}</option>
-              ))}
-            </select>
+            <Select value={query.sort} onValueChange={(value) => update({ sort: value as SortKey })}>
+              <SelectTrigger id="sort" aria-label="Sort products" className="h-11 min-w-0 flex-1 px-3 text-[0.8125rem] sm:w-52 sm:flex-none">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent align="end">
+                {SORT_OPTIONS.map((option) => (
+                  <SelectItem key={option.value} value={option.value}>{option.label}</SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
           </div>
         </div>
       </div>
@@ -149,7 +149,7 @@ export function ShopPage() {
             />
           ) : (
             <>
-              <div className={cn('transition-opacity duration-300', products.isPlaceholderData && 'opacity-50')}>
+              <div className={cn('transition-opacity motion-base', products.isPlaceholderData && 'opacity-50')}>
                 <ProductGrid products={products.data.items} priorityCount={4} />
               </div>
               <Pagination page={products.data.page} pageCount={products.data.pageCount} hrefFor={hrefFor} />
@@ -158,25 +158,25 @@ export function ShopPage() {
         </section>
       </div>
 
-      <Dialog open={drawerOpen} onOpenChange={setDrawerOpen}>
-        <DrawerContent
+      <Sheet open={drawerOpen} onOpenChange={setDrawerOpen}>
+        <SheetContent
           title="Filters"
           side="bottom"
           className="h-[92dvh]"
           footer={
             <div className="grid grid-cols-2 gap-3">
               <Button variant="outline" onClick={clearAll} disabled={activeCount === 0}>Clear all</Button>
-              <DialogPrimitive.Close asChild>
+              <DialogClose asChild>
                 <Button>{total === undefined ? 'Show results' : `Show ${pluralize(total, 'result')}`}</Button>
-              </DialogPrimitive.Close>
+              </DialogClose>
             </div>
           }
         >
           <div className="min-h-0 flex-1 overflow-y-auto px-6 pb-4">
             <FilterPanel filters={filters} categories={categories.data?.items} onChange={update} idPrefix="drawer" />
           </div>
-        </DrawerContent>
-      </Dialog>
+        </SheetContent>
+      </Sheet>
     </div>
   )
 }

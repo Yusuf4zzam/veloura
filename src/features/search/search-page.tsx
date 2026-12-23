@@ -12,7 +12,9 @@ import { Breadcrumbs } from '@/shared/ui/breadcrumbs'
 import { Button } from '@/shared/ui/button'
 import { EmptyState } from '@/shared/ui/empty-state'
 import { ErrorState } from '@/shared/ui/error-state'
+import { Input } from '@/shared/ui/input'
 import { Pagination } from '@/shared/ui/pagination'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/shared/ui/select'
 import { SUGGESTED_SEARCHES, useRecentSearches } from './store'
 
 function SearchForm({ initial, onSearch }: { initial: string; onSearch: (q: string) => void }) {
@@ -27,13 +29,13 @@ function SearchForm({ initial, onSearch }: { initial: string; onSearch: (q: stri
       }}
     >
       <label htmlFor="search-page-input" className="sr-only">Search products</label>
-      <input
+      <Input
         id="search-page-input"
         type="search"
         value={draft}
         onChange={(event) => setDraft(event.target.value)}
         placeholder="Search by name, category or description"
-        className="h-12 min-w-0 flex-1 border border-line bg-white px-4 focus:border-ink focus:outline-none focus:ring-1 focus:ring-ink"
+        className="min-w-0 flex-1"
       />
       <Button type="submit"><Search className="size-4" aria-hidden /> Search</Button>
     </form>
@@ -96,11 +98,16 @@ export function SearchPage() {
             <p role="status" className="text-[0.875rem] text-stone">{pluralize(results.data.total, 'result')}</p>
             <div className="flex items-center gap-3">
               <label htmlFor="search-sort" className="hidden text-[0.75rem] uppercase tracking-[0.14em] text-stone sm:block">Sort by</label>
-              <select id="search-sort" value={query.sort} onChange={(event) => go({ sort: event.target.value as SortKey })} className="h-11 border border-line bg-white px-3 pr-8 text-[0.8125rem] focus:border-ink focus:outline-none focus:ring-1 focus:ring-ink">
-                {SORT_OPTIONS.map((option) => (
-                  <option key={option.value} value={option.value}>{option.value === 'featured' ? 'Relevance' : option.label}</option>
-                ))}
-              </select>
+              <Select value={query.sort} onValueChange={(value) => go({ sort: value as SortKey })}>
+                <SelectTrigger id="search-sort" className="h-11 px-3 text-[0.8125rem] sm:w-52">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent align="end">
+                  {SORT_OPTIONS.map((option) => (
+                    <SelectItem key={option.value} value={option.value}>{option.value === 'featured' ? 'Relevance' : option.label}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
             </div>
           </div>
           <div className="mt-10">

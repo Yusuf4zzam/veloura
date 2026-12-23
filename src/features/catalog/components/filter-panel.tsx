@@ -1,8 +1,10 @@
 import * as Slider from '@radix-ui/react-slider'
-import { Check, ChevronDown } from 'lucide-react'
+import { Check } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
 import { cn } from '@/shared/lib/cn'
-import { Checkbox } from '@/shared/ui/form'
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/shared/ui/accordion'
+import { CheckboxField } from '@/shared/ui/form'
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/shared/ui/tooltip'
 import { CATEGORY_META, CLOTHING_SIZES, COLOR_HEX, FILTER_COLORS, FOOTWEAR_SIZES, PRICE_RANGE } from '../taxonomy'
 import type { CategorySlug, CategorySummary, ProductFilters } from '../types'
 import { CATEGORY_SLUGS } from '../types'
@@ -18,15 +20,15 @@ function toggle<T>(list: T[], value: T): T[] {
   return list.includes(value) ? list.filter((item) => item !== value) : [...list, value]
 }
 
-function Section({ title, children, defaultOpen = true }: { title: string; children: ReactNode; defaultOpen?: boolean }) {
+const DARK_SWATCHES = new Set(['Black', 'Navy', 'Espresso', 'Indigo', 'Burgundy', 'Teal', 'Cocoa', 'Olive', 'Chestnut', 'Tortoise'])
+const DEFAULT_OPEN = ['category', 'size', 'price', 'availability']
+
+function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
-    <details open={defaultOpen} className="group border-b border-line py-5">
-      <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between text-[0.75rem] font-medium uppercase tracking-[0.16em] [&::-webkit-details-marker]:hidden">
-        {title}
-        <ChevronDown className="size-4 transition-transform duration-300 group-open:rotate-180" aria-hidden />
-      </summary>
-      <div className="pt-3">{children}</div>
-    </details>
+    <AccordionItem value={id} className="py-2">
+      <AccordionTrigger>{title}</AccordionTrigger>
+      <AccordionContent className="pb-5 pt-3">{children}</AccordionContent>
+    </AccordionItem>
   )
 }
 
@@ -46,7 +48,7 @@ export function FilterPanel({ filters, categories, onChange, idPrefix }: FilterP
         aria-pressed={active}
         onClick={() => onChange({ sizes: toggle(filters.sizes, size) })}
         className={cn(
-          'flex h-11 min-w-11 items-center justify-center border px-3 text-[0.8125rem] transition-colors',
+          'flex h-11 min-w-11 items-center justify-center border px-3 text-[0.8125rem] transition-colors motion-fast',
           active ? 'border-ink bg-ink text-paper' : 'border-line bg-white hover:border-ink',
         )}
       >
@@ -56,24 +58,24 @@ export function FilterPanel({ filters, categories, onChange, idPrefix }: FilterP
   }
 
   return (
-    <div>
-      <Section title="Category">
+    <Accordion type="multiple" defaultValue={DEFAULT_OPEN}>
+      <Section id="category" title="Category">
         <ul>
           {CATEGORY_SLUGS.map((slug: CategorySlug) => {
             const count = categories?.find((c) => c.slug === slug)?.count
             return (
               <li key={slug}>
-                <Checkbox
+                <CheckboxField
                   label={
                     <span className="flex w-full items-baseline justify-between gap-3">
                       <span>{CATEGORY_META[slug].name}</span>
                       {count !== undefined ? <span className="text-[0.75rem] text-stone">{count}</span> : null}
                     </span>
                   }
-                  className="w-full"
+                  wrapperClassName="w-full"
                   name={`${idPrefix}-category`}
                   checked={filters.categories.includes(slug)}
-                  onChange={() => onChange({ categories: toggle(filters.categories, slug) })}
+                  onCheckedChange={() => onChange({ categories: toggle(filters.categories, slug) })}
                 />
               </li>
             )
@@ -81,7 +83,7 @@ export function FilterPanel({ filters, categories, onChange, idPrefix }: FilterP
         </ul>
       </Section>
 
-      <Section title="Size">
+      <Section id="size" title="Size">
         <fieldset>
           <legend className="mb-2 text-[0.75rem] text-stone">Clothing</legend>
           <div className="flex flex-wrap gap-2">{CLOTHING_SIZES.map(sizeButton)}</div>
@@ -92,30 +94,34 @@ export function FilterPanel({ filters, categories, onChange, idPrefix }: FilterP
         </fieldset>
       </Section>
 
-      <Section title="Colour" defaultOpen={false}>
+      <Section id="colour" title="Colour">
         <ul className="grid grid-cols-6 gap-2">
           {FILTER_COLORS.map((name) => {
             const active = filters.colors.includes(name)
             return (
               <li key={name}>
-                <button
-                  type="button"
-                  aria-pressed={active}
-                  aria-label={name}
-                  title={name}
-                  onClick={() => onChange({ colors: toggle(filters.colors, name) })}
-                  className={cn('relative flex size-11 items-center justify-center', active && 'outline outline-1 outline-offset-0 outline-ink')}
-                >
-                  <span className="size-7 rounded-full border border-ink/15" style={{ backgroundColor: COLOR_HEX[name] }} />
-                  {active ? <Check className={cn('absolute size-3.5', ['Black', 'Navy', 'Espresso', 'Indigo', 'Burgundy', 'Teal', 'Cocoa', 'Olive', 'Chestnut', 'Tortoise'].includes(name) ? 'text-white' : 'text-ink')} strokeWidth={2.5} aria-hidden /> : null}
-                </button>
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <button
+                      type="button"
+                      aria-pressed={active}
+                      aria-label={name}
+                      onClick={() => onChange({ colors: toggle(filters.colors, name) })}
+                      className={cn('relative flex size-11 items-center justify-center transition-[outline-color] motion-fast', active ? 'outline outline-1 outline-offset-0 outline-ink' : 'outline outline-1 outline-offset-0 outline-transparent hover:outline-line')}
+                    >
+                      <span className="size-7 rounded-full border border-ink/15" style={{ backgroundColor: COLOR_HEX[name] }} />
+                      {active ? <Check className={cn('absolute size-3.5', DARK_SWATCHES.has(name) ? 'text-white' : 'text-ink')} strokeWidth={2.5} aria-hidden /> : null}
+                    </button>
+                  </TooltipTrigger>
+                  <TooltipContent>{name}</TooltipContent>
+                </Tooltip>
               </li>
             )
           })}
         </ul>
       </Section>
 
-      <Section title="Price">
+      <Section id="price" title="Price">
         <Slider.Root
           className="relative flex h-11 w-full touch-none select-none items-center"
           min={PRICE_RANGE.min}
@@ -141,7 +147,7 @@ export function FilterPanel({ filters, categories, onChange, idPrefix }: FilterP
             <Slider.Thumb
               key={label}
               aria-label={label}
-              className="block size-5 rounded-full border border-ink bg-white shadow transition-transform hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+              className="block size-5 rounded-full border border-ink bg-white shadow transition-transform motion-fast hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
             />
           ))}
         </Slider.Root>
@@ -151,13 +157,13 @@ export function FilterPanel({ filters, categories, onChange, idPrefix }: FilterP
         </p>
       </Section>
 
-      <Section title="Availability">
-        <Checkbox
+      <Section id="availability" title="Availability">
+        <CheckboxField
           label="In stock only"
           checked={filters.availability === 'in-stock'}
-          onChange={(event) => onChange({ availability: event.target.checked ? 'in-stock' : 'all' })}
+          onCheckedChange={(checked) => onChange({ availability: checked === true ? 'in-stock' : 'all' })}
         />
       </Section>
-    </div>
+    </Accordion>
   )
 }

@@ -11,6 +11,7 @@ import type { Product } from '@/features/catalog/types'
 import { useSeo } from '@/shared/hooks/use-seo'
 import { Breadcrumbs } from '@/shared/ui/breadcrumbs'
 import { Button } from '@/shared/ui/button'
+import { SelectField } from '@/shared/ui/form'
 import { buttonVariants } from '@/shared/ui/button-variants'
 import { EmptyState } from '@/shared/ui/empty-state'
 import { ErrorState } from '@/shared/ui/error-state'
@@ -44,28 +45,20 @@ function MoveToBag({ product }: { product: Product }) {
   return (
     <div className="mt-auto pt-3">
       {needsSize ? (
-        <>
-          <label htmlFor={`size-${product.id}`} className="sr-only">Size for {product.name}</label>
-          <select
-            id={`size-${product.id}`}
-            value={size}
-            onChange={(event) => {
-              setSize(event.target.value)
-              setError(false)
-            }}
-            aria-invalid={error || undefined}
-            aria-describedby={error ? `size-error-${product.id}` : undefined}
-            className="mb-2 h-11 w-full border border-line bg-white px-3 text-[0.8125rem] focus:border-ink focus:outline-none focus:ring-1 focus:ring-ink"
-          >
-            <option value="">Select size</option>
-            {product.sizes.map((option) => (
-              <option key={option} value={option} disabled={stockFor(product, option) < 1}>
-                {option}{stockFor(product, option) < 1 ? ' (sold out)' : ''}
-              </option>
-            ))}
-          </select>
-          {error ? <p id={`size-error-${product.id}`} role="alert" className="mb-2 text-[0.8125rem] text-brick">Please select a size.</p> : null}
-        </>
+        <SelectField
+          label={`Size for ${product.name}`}
+          hideLabel
+          className="mb-2"
+          triggerClassName="h-11 px-3 text-[0.8125rem]"
+          placeholder="Select size"
+          value={size}
+          onValueChange={(value) => {
+            setSize(value)
+            setError(false)
+          }}
+          options={product.sizes.map((option) => ({ value: option, label: stockFor(product, option) < 1 ? `${option} (sold out)` : option, disabled: stockFor(product, option) < 1 }))}
+          error={error ? 'Please select a size.' : undefined}
+        />
       ) : null}
       <Button variant="outline" size="sm" block onClick={move}>Move to bag</Button>
     </div>

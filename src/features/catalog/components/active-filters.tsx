@@ -20,7 +20,7 @@ export function ActiveFilters({ filters, onChange, onClear }: ActiveFiltersProps
               type="button"
               onClick={() => onChange(chip.remove)}
               aria-label={`Remove filter: ${chip.label}`}
-              className="inline-flex min-h-9 items-center gap-2 border border-line bg-white pl-3.5 pr-2.5 text-[0.8125rem] transition-colors hover:border-ink"
+              className="inline-flex min-h-9 items-center gap-2 border border-line bg-white pl-3.5 pr-2.5 text-[0.8125rem] transition-colors motion-fast hover:border-ink"
             >
               {chip.label}
               <X className="size-3.5" aria-hidden />

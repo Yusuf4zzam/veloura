@@ -38,7 +38,7 @@ export function ProductImage({ kind = 'products', imageKey, alt, sizes, priority
         decoding={priority ? 'sync' : 'async'}
         {...(priority ? { fetchPriority: 'high' as const } : {})}
         onLoad={() => setLoaded(true)}
-        className={cn('absolute inset-0 h-full w-full object-cover transition-opacity duration-700', loaded ? 'opacity-100' : 'opacity-0', imgClassName)}
+        className={cn('absolute inset-0 h-full w-full object-cover transition-opacity motion-image', loaded ? 'opacity-100' : 'opacity-0', imgClassName)}
       />
     </div>
   )

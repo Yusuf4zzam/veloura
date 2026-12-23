@@ -13,7 +13,7 @@ export function FreeShippingProgress({ remaining }: { remaining: number }) {
         )}
       </p>
       <div aria-hidden className="mt-2.5 h-[3px] w-full bg-sand-soft">
-        <div className="h-full bg-ink transition-[width] duration-700 ease-[var(--ease-luxe)]" style={{ width: `${progress}%` }} />
+        <div className="h-full bg-ink transition-[width] motion-image" style={{ width: `${progress}%` }} />
       </div>
     </div>
   )

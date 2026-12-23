@@ -4,6 +4,7 @@ import { PromoForm } from '@/features/cart/components/promo-form'
 import { useCartTotals } from '@/features/cart/hooks'
 import { useCartStore } from '@/features/cart/store'
 import { formatPrice } from '@/shared/lib/format'
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/shared/ui/collapsible'
 import { ProductImage } from '@/shared/ui/product-image'
 import { useCheckoutStore } from '../store'
 
@@ -43,13 +44,15 @@ export function CheckoutSummary() {
   return (
     <>
       {/* Mobile: collapsible summary above the form */}
-      <details className="group border-b border-line bg-white lg:hidden">
-        <summary className="container-v flex min-h-14 cursor-pointer list-none items-center justify-between text-[0.875rem] [&::-webkit-details-marker]:hidden">
-          <span className="flex items-center gap-2">Order summary <ChevronDown className="size-4 transition-transform group-open:rotate-180" aria-hidden /></span>
+      <Collapsible className="border-b border-line bg-white lg:hidden">
+        <CollapsibleTrigger className="group container-v flex min-h-14 w-full items-center justify-between text-left text-[0.875rem]">
+          <span className="flex items-center gap-2">Order summary <ChevronDown className="size-4 transition-transform motion-base group-data-[state=open]:rotate-180" aria-hidden /></span>
           <span className="font-medium">{formatPrice(totals.total)}</span>
-        </summary>
-        <div className="container-v pb-6"><SummaryBody /></div>
-      </details>
+        </CollapsibleTrigger>
+        <CollapsibleContent>
+          <div className="container-v pb-6"><SummaryBody /></div>
+        </CollapsibleContent>
+      </Collapsible>
 
       {/* Desktop: always visible */}
       <aside aria-label="Order summary" className="hidden bg-white p-8 lg:sticky lg:top-8 lg:block lg:self-start">

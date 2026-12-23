@@ -1,6 +1,8 @@
 import { Heart, Menu, Search, ShoppingBag, User } from 'lucide-react'
+import type { ReactNode } from 'react'
 import { Link, NavLink } from 'react-router'
 import { useAuthStore } from '@/features/account/store'
+import { useSignOut } from '@/features/account/use-sign-out'
 import { useCartCount } from '@/features/cart/hooks'
 import { useCartStore } from '@/features/cart/store'
 import { useWishlistStore } from '@/features/wishlist/store'
@@ -8,12 +10,59 @@ import { cn } from '@/shared/lib/cn'
 import { useUiStore } from '@/shared/lib/ui-store'
 import { rememberOpener } from '@/shared/lib/focus-return'
 import { pluralize } from '@/shared/lib/format'
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '@/shared/ui/dropdown-menu'
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/shared/ui/tooltip'
 import { Logo } from './logo'
 import { NAV_GROUPS, NAV_LINKS } from './nav-data'
 import { NavDropdown } from './nav-dropdown'
 
 const iconButton =
-  'relative flex size-11 items-center justify-center transition-colors hover:bg-sand-soft'
+  'relative flex size-11 items-center justify-center transition-[background-color,scale] motion-fast hover:bg-sand-soft active:scale-95 active:bg-sand'
+
+/** Desktop hover/focus label for an icon-only control. The control keeps its own aria-label. */
+function IconTip({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <Tooltip>
+      <TooltipTrigger asChild>{children}</TooltipTrigger>
+      <TooltipContent>{label}</TooltipContent>
+    </Tooltip>
+  )
+}
+
+/** Signed-in users get a quick menu; signed-out users go straight to the sign-in page. */
+function AccountControl() {
+  const user = useAuthStore((state) => state.session?.user)
+  const signOut = useSignOut()
+  if (!user) {
+    return (
+      <IconTip label="Sign in">
+        <Link to="/sign-in" aria-label="Sign in" className={cn(iconButton, 'hidden sm:flex')}>
+          <User className="size-[1.25rem]" strokeWidth={1.4} aria-hidden />
+        </Link>
+      </IconTip>
+    )
+  }
+  return (
+    <DropdownMenu>
+      <IconTip label="Account">
+        <DropdownMenuTrigger asChild>
+          <button type="button" aria-label="Your account" className={cn(iconButton, 'hidden sm:flex')}>
+            <User className="size-[1.25rem]" strokeWidth={1.4} aria-hidden />
+          </button>
+        </DropdownMenuTrigger>
+      </IconTip>
+      <DropdownMenuContent align="end">
+        <DropdownMenuLabel>{user.email}</DropdownMenuLabel>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem asChild><Link to="/account">Overview</Link></DropdownMenuItem>
+        <DropdownMenuItem asChild><Link to="/account/orders">Orders</Link></DropdownMenuItem>
+        <DropdownMenuItem asChild><Link to="/account/profile">Profile</Link></DropdownMenuItem>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem onSelect={signOut}>Sign out</DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  )
+}
 
 function Badge({ count, bump }: { count: number; bump?: boolean }) {
   if (count === 0) return null
@@ -23,7 +72,7 @@ function Badge({ count, bump }: { count: number; bump?: boolean }) {
       key={count}
       className={cn(
         'absolute right-0.5 top-0.5 flex min-w-[1.0625rem] items-center justify-center rounded-full bg-ink px-1 text-[0.625rem] font-medium leading-[1.0625rem] text-paper',
-        bump && 'animate-[bump_0.45s_var(--ease-luxe)]',
+        bump && 'animate-bump',
       )}
     >
       {count}
@@ -34,7 +83,6 @@ function Badge({ count, bump }: { count: number; bump?: boolean }) {
 export function Header() {
   const cartCount = useCartCount()
   const wishlistCount = useWishlistStore((state) => state.items.length)
-  const signedIn = useAuthStore((state) => state.session !== null)
   const openCart = useCartStore((state) => state.openDrawer)
   const setSearchOpen = useUiStore((state) => state.setSearchOpen)
   const setMobileNavOpen = useUiStore((state) => state.setMobileNavOpen)
@@ -78,20 +126,24 @@ export function Header() {
 
         {/* Right: utility icons */}
         <div className="flex items-center justify-end">
-          <button type="button" onClick={(event) => { rememberOpener(event.currentTarget); setSearchOpen(true) }} aria-label="Search" className={iconButton}>
-            <Search className="size-[1.25rem]" strokeWidth={1.4} aria-hidden />
-          </button>
-          <Link to={signedIn ? '/account' : '/sign-in'} aria-label={signedIn ? 'Your account' : 'Sign in'} className={cn(iconButton, 'hidden sm:flex')}>
-            <User className="size-[1.25rem]" strokeWidth={1.4} aria-hidden />
-          </Link>
-          <Link to="/wishlist" aria-label={wishlistCount > 0 ? `Wishlist, ${pluralize(wishlistCount, 'item')}` : 'Wishlist'} className={cn(iconButton, 'hidden sm:flex')}>
-            <Heart className="size-[1.25rem]" strokeWidth={1.4} aria-hidden />
-            <Badge count={wishlistCount} />
-          </Link>
-          <button type="button" onClick={(event) => { rememberOpener(event.currentTarget); openCart() }} aria-label={cartCount > 0 ? `Open shopping bag, ${pluralize(cartCount, 'item')}` : 'Open shopping bag'} className={cn(iconButton, '-mr-3')}>
-            <ShoppingBag className="size-[1.25rem]" strokeWidth={1.4} aria-hidden />
-            <Badge count={cartCount} bump />
-          </button>
+          <IconTip label="Search">
+            <button type="button" onClick={(event) => { rememberOpener(event.currentTarget); setSearchOpen(true) }} aria-label="Search" className={iconButton}>
+              <Search className="size-[1.25rem]" strokeWidth={1.4} aria-hidden />
+            </button>
+          </IconTip>
+          <AccountControl />
+          <IconTip label="Wishlist">
+            <Link to="/wishlist" aria-label={wishlistCount > 0 ? `Wishlist, ${pluralize(wishlistCount, 'item')}` : 'Wishlist'} className={cn(iconButton, 'hidden sm:flex')}>
+              <Heart className="size-[1.25rem]" strokeWidth={1.4} aria-hidden />
+              <Badge count={wishlistCount} />
+            </Link>
+          </IconTip>
+          <IconTip label="Bag">
+            <button type="button" onClick={(event) => { rememberOpener(event.currentTarget); openCart() }} aria-label={cartCount > 0 ? `Open shopping bag, ${pluralize(cartCount, 'item')}` : 'Open shopping bag'} className={cn(iconButton, '-mr-3')}>
+              <ShoppingBag className="size-[1.25rem]" strokeWidth={1.4} aria-hidden />
+              <Badge count={cartCount} bump />
+            </button>
+          </IconTip>
         </div>
       </div>
     </header>

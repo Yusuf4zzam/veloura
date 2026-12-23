@@ -18,7 +18,6 @@ export default defineConfig({
           if (/node_modules\/(react|react-dom|scheduler)\//.test(id)) return 'react'
           if (id.includes('react-router') || id.includes('@remix-run')) return 'router'
           if (id.includes('@tanstack')) return 'query'
-          if (id.includes('@radix-ui')) return 'radix'
           return undefined
         },
       },
